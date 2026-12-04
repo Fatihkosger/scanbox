@@ -39,10 +39,10 @@ struct FlowLayout: Layout {
 }
 
 struct ServiceChip: View {
+    let model: AppModel
     let service: ServiceEntry
     let device: DiscoveredDevice
     var compact = true
-    @Environment(AppModel.self) private var model
     @State private var hovering = false
 
     private var tint: Color {
@@ -111,6 +111,7 @@ struct ServiceChip: View {
 
 /// Chips shown under the IP address: web links first, then other open services.
 struct ServiceChipsRow: View {
+    let model: AppModel
     let device: DiscoveredDevice
     var limit = 6
 
@@ -121,7 +122,7 @@ struct ServiceChipsRow: View {
         }
         if !ordered.isEmpty {
             FlowLayout(spacing: 4, lineSpacing: 3) {
-                ForEach(ordered.prefix(limit)) { ServiceChip(service: $0, device: device) }
+                ForEach(ordered.prefix(limit)) { ServiceChip(model: model, service: $0, device: device) }
                 if ordered.count > limit {
                     Text("+\(ordered.count - limit)")
                         .font(.system(size: 10.5, weight: .semibold, design: .rounded))

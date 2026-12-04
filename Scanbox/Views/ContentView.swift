@@ -17,7 +17,7 @@ struct ContentView: View {
                 results
             }
             .inspector(isPresented: $model.showInspector) {
-                DeviceInspector(device: model.selectedDevice)
+                DeviceInspector(model: model, device: model.selectedDevice)
                     .inspectorColumnWidth(min: 260, ideal: 300, max: 420)
             }
         }
@@ -56,7 +56,10 @@ struct ContentView: View {
             }
         }
         .animation(.snappy, value: model.toast)
-        .onAppear { model.attach(modelContext) }
+        .onAppear {
+            model.attach(modelContext)
+            if UserDefaults.standard.bool(forKey: "autoScan") { model.startScan() }
+        }
     }
 
     private var subtitle: String {
@@ -82,7 +85,7 @@ struct ContentView: View {
         } else if devices.isEmpty {
             ContentUnavailableView.search(text: model.searchText)
         } else {
-            DeviceTable(devices: devices)
+            DeviceTable(model: model, devices: devices)
         }
     }
 }

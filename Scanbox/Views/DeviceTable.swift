@@ -8,7 +8,7 @@ extension DiscoveredDevice {
 }
 
 struct DeviceTable: View {
-    @Environment(AppModel.self) private var model
+    let model: AppModel
     let devices: [DiscoveredDevice]
 
     var body: some View {
@@ -44,7 +44,7 @@ struct DeviceTable: View {
                     Text(device.ipString)
                         .font(.system(.body, design: .monospaced))
                         .textSelection(.enabled)
-                    ServiceChipsRow(device: device)
+                    ServiceChipsRow(model: model, device: device)
                 }
                 .padding(.vertical, 3)
                 .opacity(device.isOnline ? 1 : 0.6)
@@ -69,7 +69,7 @@ struct DeviceTable: View {
             .width(min: 130, ideal: 150)
 
             TableColumn(String(localized: "Note")) { device in
-                NoteField(device: device)
+                NoteField(model: model, device: device)
             }
             .width(min: 120, ideal: 220)
         }
@@ -117,7 +117,7 @@ struct DeviceTable: View {
 
 /// Inline editable note. Saves on Return, focus loss, or after a short pause while typing.
 struct NoteField: View {
-    @Environment(AppModel.self) private var model
+    let model: AppModel
     let device: DiscoveredDevice
     @State private var text = ""
     @State private var saveTask: Task<Void, Never>?

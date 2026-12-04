@@ -20,7 +20,7 @@ enum SnapshotRenderer {
             let root = HStack(alignment: .top, spacing: 0) {
                 SidebarView().frame(width: 240, height: 700)
                 Divider()
-                DeviceInspector(device: device).frame(width: 320, height: 700)
+                DeviceInspector(model: model, device: device).frame(width: 320, height: 700)
             }
             .environment(model)
             .modelContainer(container)

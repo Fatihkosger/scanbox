@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct DeviceInspector: View {
-    @Environment(AppModel.self) private var model
+    let model: AppModel
     let device: DiscoveredDevice?
 
     var body: some View {
@@ -59,7 +59,7 @@ struct DeviceInspector: View {
                         }
                     }
                     section(String(localized: "Note")) {
-                        InspectorNoteEditor(device: device)
+                        InspectorNoteEditor(model: model, device: device)
                     }
                     if !device.sources.isEmpty {
                         Text(String(localized: "Found via: \(device.sources.joined(separator: ", "))"))
@@ -129,7 +129,7 @@ struct DeviceInspector: View {
 }
 
 private struct InspectorNoteEditor: View {
-    @Environment(AppModel.self) private var model
+    let model: AppModel
     let device: DiscoveredDevice
     @State private var text = ""
 

@@ -84,4 +84,5 @@ python3 -I scripts/update-oui.py /tmp/oui.csv Scanbox/Resources/oui.tsv
 
 ## Sürümler
 
+- **0.0.2:** Tarama sırasında uygulamanın çökmesi düzeltildi.
 - **0.0.1:** İlk sürüm. Normal ve gelişmiş tarama, ARP taraması, kayıtlı taramalar, notlar, Excel çıktısı, Türkçe/İngilizce arayüz.
