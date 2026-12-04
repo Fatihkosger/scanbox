@@ -1,0 +1,127 @@
+name: Scanbox
+options:
+  bundleIdPrefix: com.fatihkosger
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: 0.0.1
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: NO
+targets:
+  Scanbox:
+    type: application
+    platform: macOS
+    sources:
+      - path: Scanbox
+    info:
+      path: Scanbox/Info.plist
+      properties:
+        CFBundleName: Scanbox
+        CFBundleDisplayName: Scanbox
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, tr]
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "© 2026 Fatih Koşger"
+        NSLocalNetworkUsageDescription: "Scanbox scans your local network to discover devices, their names and open services."
+        NSBonjourServices:
+          - _services._dns-sd._udp
+          - _airplay._tcp
+          - _raop._tcp
+          - _googlecast._tcp
+          - _ipp._tcp
+          - _ipps._tcp
+          - _printer._tcp
+          - _pdl-datastream._tcp
+          - _scanner._tcp
+          - _uscan._tcp
+          - _hap._tcp
+          - _hap._udp
+          - _homekit._tcp
+          - _matter._tcp
+          - _matterc._udp
+          - _companion-link._tcp
+          - _apple-mobdev2._tcp
+          - _device-info._tcp
+          - _smb._tcp
+          - _afpovertcp._tcp
+          - _adisk._tcp
+          - _ssh._tcp
+          - _sftp-ssh._tcp
+          - _rfb._tcp
+          - _http._tcp
+          - _https._tcp
+          - _workstation._tcp
+          - _sleep-proxy._udp
+          - _spotify-connect._tcp
+          - _sonos._tcp
+          - _amzn-wplay._tcp
+          - _androidtvremote2._tcp
+          - _mediaremotetv._tcp
+          - _touch-able._tcp
+          - _daap._tcp
+          - _rtsp._tcp
+          - _axis-video._tcp
+          - _hue._tcp
+          - _esphomelib._tcp
+          - _miio._udp
+          - _viziocast._tcp
+          - _nvstream._tcp
+          - _webdav._tcp
+          - _rdlink._tcp
+          - _airport._tcp
+          - _home-sharing._tcp
+          - _meshcop._udp
+          - _trel._udp
+          - _srpl-tls._tcp
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fatihkosger.scanbox
+        PRODUCT_NAME: Scanbox
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+  ScanboxTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: ScanboxTests
+    dependencies:
+      - target: Scanbox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fatihkosger.scanbox.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Scanbox.app/Contents/MacOS/Scanbox
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  Scanbox:
+    build:
+      targets:
+        Scanbox: all
+        ScanboxTests: [test]
+    test:
+      targets:
+        - ScanboxTests
+    run:
+      config: Debug
+    archive:
+      config: Release

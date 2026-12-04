@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanbox, cihazları, adlarını ve açık servislerini bulmak için yerel ağınızı tarar."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

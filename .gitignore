@@ -1,0 +1,12 @@
+# Xcode / build
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+# macOS
+.DS_Store
+# Release artifacts
+*.dmg
